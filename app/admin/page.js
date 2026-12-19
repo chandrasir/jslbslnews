@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CATEGORIES, SITE, excerpt, fmtDate } from '../../lib/site';
 import { resizeImage } from '../../lib/clientImage';
+import AdminSettings from '../../components/AdminSettings';
 
 const EMPTY = { title: '', category: CATEGORIES[0], content: '', imageUrl: '' };
 
@@ -12,6 +13,7 @@ export default function AdminPage() {
   const [dbOk, setDbOk] = useState(true);
   const [items, setItems] = useState([]);
   const [subs, setSubs] = useState([]);
+  const [view, setView] = useState('news'); // news | settings
   const [tab, setTab] = useState('pending'); // pending | published
   const [form, setForm] = useState(EMPTY);
   const [editId, setEditId] = useState(null); // editing a published news item
@@ -241,6 +243,18 @@ export default function AdminPage() {
           </div>
         )}
 
+        <div className="view-tabs">
+          <button className={`tab ${view === 'news' ? 'active' : ''}`} onClick={() => setView('news')}>
+            📰 समाचार {subs.length > 0 && <span className="count">{subs.length}</span>}
+          </button>
+          <button className={`tab ${view === 'settings' ? 'active' : ''}`} onClick={() => setView('settings')}>
+            ⚙️ तथ्याङ्क र ब्याकअप
+          </button>
+        </div>
+
+        {view === 'settings' ? (
+          <AdminSettings onUnauthorized={() => setState('login')} onRestored={loadAll} />
+        ) : (
         <div className="admin-main">
           {/* FORM */}
           <form className="panel" onSubmit={save}>
@@ -373,6 +387,7 @@ export default function AdminPage() {
             )}
           </div>
         </div>
+        )}
       </div>
     </div>
   );

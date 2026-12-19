@@ -1,0 +1,42 @@
+/* Styles for the admin "तथ्याङ्क र ब्याकअप" screen (kept separate so globals.css is untouched) */
+.view-tabs { display: flex; gap: 8px; padding-top: 22px; flex-wrap: wrap; }
+
+.settings-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; padding: 22px 0 60px; align-items: start; }
+.settings-grid .hint { color: var(--muted); font-size: 14px; margin: -6px 0 16px; }
+.settings-grid code { background: var(--green-50); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+
+.stat-rows { display: grid; gap: 10px; margin-bottom: 14px; }
+.stat-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 8px; align-items: center; }
+.stat-row input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; outline: none; }
+.stat-row input:focus { border-color: var(--green-600); box-shadow: 0 0 0 4px rgba(22,163,74,.15); }
+.stat-row .sv { font-weight: 700; color: var(--orange-600); }
+.stat-row .mini { display: flex; gap: 4px; }
+.stat-row .mini button { width: 34px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 15px; }
+.stat-row .mini button:hover:not(:disabled) { border-color: var(--green-600); background: var(--green-50); }
+.stat-row .mini button.del:hover:not(:disabled) { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.stat-row .mini button:disabled { opacity: .35; cursor: not-allowed; }
+
+.stat-preview { border-radius: 18px; padding: 22px; background:
+  radial-gradient(circle at 85% 15%, rgba(249,115,22,.35), transparent 38%),
+  linear-gradient(135deg, var(--green-900), var(--green-700)); overflow: hidden; }
+.stat-preview .hero-cards { max-width: 440px; margin: 0 auto; }
+.stat-preview .stat { padding: 16px 14px; }
+.stat-preview .stat b { font-size: 26px; word-break: break-word; }
+.stat-preview .stat span { color: #fff; }
+
+.bk-block { padding: 18px 0; border-top: 1px solid var(--line); }
+.bk-block:first-of-type { border-top: 0; padding-top: 0; }
+.bk-block h3 { font-size: 16px; color: var(--green-900); margin-bottom: 6px; }
+.bk-block .last { font-size: 13px; color: var(--green-800); margin-bottom: 12px; }
+.bk-block input[type=file] { width: 100%; padding: 10px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--green-50); }
+
+.progress { position: relative; height: 30px; border-radius: 999px; background: var(--green-100); overflow: hidden; margin-bottom: 12px; }
+.progress > div { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--green-600), var(--orange-500)); transition: width .2s; }
+.progress > span { position: relative; display: block; text-align: center; line-height: 30px; font-size: 13px; font-weight: 600; color: var(--green-900); }
+
+@media (max-width: 960px) { .settings-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .stat-row { grid-template-columns: 1fr auto; }
+  .stat-row .sv { grid-column: 1 / -1; }
+  .stat-row .sl { grid-column: 1; }
+}

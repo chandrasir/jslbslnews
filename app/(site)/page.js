@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { listNews } from '../../lib/db';
 import { SERVICES, SITE } from '../../lib/site';
 import { FeaturedCard, NewsCard } from '../../components/NewsCard';
+import HeroStats from '../../components/HeroStats';
 
 export const dynamic = 'force-dynamic'; // always show the newest posts
 
@@ -35,12 +36,7 @@ export default async function Home() {
               </a>
             </div>
           </div>
-          <div className="hero-cards">
-            <div className="stat"><b>१९</b><span>जिल्ला कार्यक्षेत्र</span></div>
-            <div className="stat"><b>३४००० </b><span>सदस्य संख्या </span></div>
-            <div className="stat"><b>१३००० </b><span>ऋणी सदस्य संख्या  </span></div>
-            <div className="stat"><b>१७० </b><span>कर्मचारी संख्या  </span></div>
-          </div>
+          <HeroStats />
         </div>
       </section>
 
